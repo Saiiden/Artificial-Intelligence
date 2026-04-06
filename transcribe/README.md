@@ -40,49 +40,49 @@ pip install faster-whisper tqdm pyyaml rich huggingface_hub
 ### Transcribe a single file
 
 ```bash
-python3 whisper2.py transcribe audio.mp3
-python3 whisper2.py transcribe video.mp4 -f srt
-python3 whisper2.py transcribe audio.wav -f json --print-live
+python3 whisper.py transcribe audio.mp3
+python3 whisper.py transcribe video.mp4 -f srt
+python3 whisper.py transcribe audio.wav -f json --print-live
 ```
 
 ### Batch process a directory
 
 ```bash
-python3 whisper2.py transcribe /path/to/videos -o ./transcripts -f json
+python3 whisper.py transcribe /path/to/videos -o ./transcripts -f json
 ```
 
 ### Interactive mode
 
 ```bash
-python3 whisper2.py transcribe --interactive
+python3 whisper.py transcribe --interactive
 ```
 
 ### Model management
 
 ```bash
 # List downloaded models
-python3 whisper2.py models list
+python3 whisper.py models list
 
 # Download a model (stored in ./models/)
-python3 whisper2.py models download medium
+python3 whisper.py models download medium
 
 # Remove a model (accepts bare size name or full name)
-python3 whisper2.py models remove tiny
-python3 whisper2.py models remove faster-whisper-tiny
+python3 whisper.py models remove tiny
+python3 whisper.py models remove faster-whisper-tiny
 ```
 
 ### Configuration
 
 ```bash
 # Create config file at ~/.config/whisper/transcribe.yaml
-python3 whisper2.py config init
+python3 whisper.py config init
 
 # Show current config
-python3 whisper2.py config show
+python3 whisper.py config show
 
 # Set a config value
-python3 whisper2.py config set device cuda
-python3 whisper2.py config set output_format srt
+python3 whisper.py config set device cuda
+python3 whisper.py config set output_format srt
 ```
 
 ## Transcribe Options
@@ -150,11 +150,11 @@ CLI flags always override config file values.
 
 ```bash
 # Transcribe with GPU, large model, SRT output
-python3 whisper2.py transcribe lecture.mp4 -d cuda -m ./models/faster-whisper-large -f srt
+python3 whisper.py transcribe lecture.mp4 -d cuda -m ./models/faster-whisper-large -f srt
 
 # Batch transcribe a folder to JSON, keep temp audio files
-python3 whisper2.py transcribe ./recordings -o ./out -f json --keep-temp
+python3 whisper.py transcribe ./recordings -o ./out -f json --keep-temp
 
 # Use a custom config file
-python3 whisper2.py transcribe audio.mp3 --config ./my-config.yaml
+python3 whisper.py transcribe audio.mp3 --config ./my-config.yaml
 ```
